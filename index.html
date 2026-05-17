@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarm System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="status">  </div>>
+
+<div class="alarm-panel">
+    <div id="pin-tries"> <span id="pin-tries-span">1 / 5 </span> </div>
+    <div class="pin-display">
+        <div class="pin-slot" id="slot0"></div>
+        <div class="pin-slot" id="slot1"></div>
+        <div class="pin-slot" id="slot2"></div>
+        <div class="pin-slot" id="slot3"></div>
+        <div class="pin-slot" id="slot4"></div>
+    </div>
+
+    <div class="keypad" id="keypad">
+        <button class="keypad-key" id="key1">1</button>
+        <button class="keypad-key" id="key2">2</button>
+        <button class="keypad-key" id="key3">3</button>
+        <button class="keypad-key" id="key4">4</button>
+        <button class="keypad-key" id="key5">5</button>
+        <button class="keypad-key" id="key6">6</button>
+        <button class="keypad-key" id="key7">7</button>
+        <button class="keypad-key" id="key8">8</button>
+        <button class="keypad-key" id="key9">9</button>
+        <button class="keypad-key" id="keyStar">*</button>
+        <button class="keypad-key" id="key0">0</button>
+        <button class="keypad-key" id="keyHash">#</button>
+    </div>
+
+    <div class="backspace-row">
+        <div class="status-disc red" id="statusDisc"></div>
+        <button class="keypad-key backspace" id="keyBackspace">⌫</button>
+    </div>
+</div>
+
+<div class="alarm-controls" id="alarmControls">
+    <button class="alarm-btn fire-btn active clickable" id="fireBtn" onclick="toggleFire()">Activate Fire Alarm</button>
+    <button class="alarm-btn both-btn active clickable" id="bothBtn" onclick="toggleBoth()">Activate Both Alarms</button>
+    <button class="alarm-btn burglar-btn active clickable" id="burglarBtn" onclick="toggleBurglar()">Activate Burglar Alarm</button>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

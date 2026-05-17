@@ -1,0 +1,175 @@
+body {
+    background: #121212;
+}
+
+.alarm-panel {
+    border: 0.5rem solid #333;
+    width: fit-content;
+    height: fit-content;
+    padding: 0.5rem;
+    margin: 50px auto 20px;
+    background: #1a1a1a;
+}
+
+#pin-tries {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    padding: 2px;
+}
+
+#pin-tries-span {
+    color: red;
+    font-size: 24px;
+
+}
+
+.pin-display {
+    display: flex;
+    gap: 1px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.pin-slot {
+    width: 60px;
+    height: 70px;
+    border: 3px solid #333;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+    background: #fff;
+    transition: background 0.2s;
+}
+
+.pin-slot.filled {
+    background: #ddd;
+    color: #333;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.keypad-key {
+    padding: 20px;
+    font-size: 24px;
+    background: #f0f0f0;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.keypad-key:hover {
+    background: #e0e0e0;
+}
+
+.keypad-key:active {
+    background: #ccc;
+}
+
+.keypad-key[value="*"],
+.keypad-key[value="#"] {
+    background: #ddd;
+}
+
+.backspace-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 300px;
+    margin: 5px auto 0;
+    padding: 0 5px;
+}
+
+.backspace {
+    width: 100px;
+    padding: 15px;
+    background: #e74c3c;
+    color: white;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.backspace:hover {
+    background: #c0392b;
+}
+
+.status-disc {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #444;
+    border: 2px solid #666;
+}
+
+.status-disc.green {
+    background: #00aa00;
+    border-color: #00aa00;
+}
+
+.status-disc.red {
+    background: #ff3300;
+    border-color: #ff3300;
+}
+
+.status-disc.yellow {
+    background: #ff8800;
+    border-color: #ff8800;
+}
+
+.status-disc.off {
+    background: #444;
+    border-color: #666;
+}
+
+.alarm-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto;
+}
+
+.alarm-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    transition: all 0.2s;
+}
+
+/* Inactive = utgråad, inte klickbar */
+.alarm-btn.inactive {
+    opacity: 0.4;
+    color: white;
+
+}
+
+/* Active = normal, klickbar (med färg) */
+.alarm-btn.active {
+    opacity: 1;
+    pointer-events: auto;
+    color: white;
+
+}
+
+.alarm-btn.clickable {
+    cursor: pointer;
+}
+
+.alarm-btn.unclickable {
+    cursor: default;
+}
+
