@@ -14,10 +14,13 @@ document.querySelector('#keyHash').addEventListener('click', () => keypad_input_
 document.querySelector('#keyBackspace').addEventListener('click', () => backspace());
 
 const pin_code    = ['1', '2', '3', '4', '#'];
-let input_pin_code = ['1', '2', '3', '4', '#'];
+let input_pin_code = [];
 
 const MAX_TRIES = 5;
 let current_tries = 1;
+
+const eventLog = [];
+
 
 update_pin_display()
 
@@ -108,12 +111,15 @@ function toggleFire() {
         fireAlarmIsOn = false;
         setBtnActive('#fireBtn');
         document.querySelector('#fireBtn').innerText = 'Activate Fire Alarm';
+        logEvent('Fire Alarm Dectivated');
     }
 
     else {
         fireAlarmIsOn = true;
         setBtnInactive('#fireBtn');
         document.querySelector('#fireBtn').innerText = 'Deactivate Fire Alarm';
+        logEvent('Fire Alarm Activated');
+
     }
 
 
@@ -130,6 +136,7 @@ function toggleFire() {
         document.querySelector('#bothBtn').classList.add('deactivate');
     }
 
+
 }
 
 function toggleBoth() {
@@ -137,7 +144,6 @@ function toggleBoth() {
     if(!isPinCorrect())
         return;
 
-    // activate alarm
     if(document.querySelector('#bothBtn').innerText === 'Activate Both Alarms') {
 
         if(!fireAlarmIsOn)
@@ -151,7 +157,6 @@ function toggleBoth() {
 
     }
 
-    // deactivate alarm
     else if(document.querySelector('#bothBtn').innerText === 'Deactivate Both Alarms') {
 
         if(fireAlarmIsOn)
@@ -174,15 +179,16 @@ function toggleBurglar() {
         burglarAlarmIsOn = false;
         setBtnActive('#burglarBtn');
         document.querySelector('#burglarBtn').innerText = 'Activate Burglar Alarm';
+        logEvent('Burglar Alarm Deactivated');
+
     }
 
     else {
         burglarAlarmIsOn = true;
         setBtnInactive('#burglarBtn');
         document.querySelector('#burglarBtn').innerText = 'Deactivate Burglar Alarm';
+        logEvent('Burglar Alarm Activated');
     }
-
-
 
     if(fireAlarmIsOn && burglarAlarmIsOn) {
         document.querySelector('#bothBtn').innerText = 'Deactivate Both Alarms';
@@ -195,4 +201,51 @@ function toggleBurglar() {
         document.querySelector('#bothBtn').classList.remove('inactive');
         document.querySelector('#bothBtn').classList.add('deactivate');
     }
+}
+
+document.querySelector("#fireBtn").addEventListener('click', updateStatus);
+document.querySelector("#burglarBtn").addEventListener('click', updateStatus)
+document.querySelector("#bothBtn").addEventListener('click', updateStatus)
+
+
+function updateStatus() {
+
+    let current_status = '';
+
+    if(fireAlarmIsOn && burglarAlarmIsOn) {
+        current_status = 'fire alarm & burglar alarm';
+    }
+
+    else if(fireAlarmIsOn) {
+        current_status = 'fire alarm';
+    }
+
+    else if(burglarAlarmIsOn) {
+        current_status = 'burglar alarm';
+    }
+
+    else
+        current_status = '-';
+
+    console.log(current_status);
+
+    document.querySelector('#status-span').textContent = current_status;
+}
+
+
+function logEvent(message) {
+    const timestamp = new Date().toLocaleTimeString();
+    eventLog.push({ time: timestamp, message: message });
+    renderLog();
+}
+
+function renderLog() {
+    const logContainer = document.querySelector('#eventLog');
+    logContainer.innerHTML = '';
+    eventLog.slice().reverse().forEach(entry => {
+        const div = document.createElement('div');
+        div.className = 'log-entry';
+        div.innerHTML = `<span class="time">[${entry.time}]</span> ${entry.message}`;
+        logContainer.appendChild(div);
+    });
 }
